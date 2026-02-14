@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU Scheduling Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>CPU <span class="highlight">Scheduling</span></h1>
+        </header>
+
+        <main>
+            <section class="controls-area">
+                <div class="card control-panel">
+                    <h3>Configuration</h3>
+                    <div class="input-group">
+                        <label for="algorithm">Algorithm</label>
+                        <select id="algorithm">
+                            <option value="fcfs">First Come First Serve (FCFS)</option>
+                            <option value="sjf">Shortest Job First (SJF)</option>
+                            <option value="srtf">Shortest Remaining Time First (SRTF)</option>
+                            <option value="rr">Round Robin (RR)</option>
+                            <option value="priority">Priority (Non-Preemptive)</option>
+                            <option value="priorityP">Priority (Preemptive)</option>
+                        </select>
+                    </div>
+                    <div class="input-group" id="quantum-group" style="display: none;">
+                        <label for="quantum">Time Quantum</label>
+                        <input type="number" id="quantum" value="2" min="1">
+                    </div>
+                    <div class="actions">
+                        <button id="runBtn" class="primary-btn">Simulate</button>
+                        <button id="resetBtn" class="secondary-btn">Reset</button>
+                    </div>
+                </div>
+
+                <div class="card add-process-panel">
+                    <h3>Add Process</h3>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>Arrival Time</label>
+                            <input type="number" id="newArrival" value="0" min="0">
+                        </div>
+                        <div class="input-group">
+                            <label>Burst Time</label>
+                            <input type="number" id="newBurst" value="1" min="1">
+                        </div>
+                        <div class="input-group">
+                            <label>Priority (Lower is higher)</label>
+                            <input type="number" id="newPriority" value="1" min="1">
+                        </div>
+                    </div>
+                    <button id="addBtn" class="action-btn">Add Process</button>
+                </div>
+            </section>
+
+            <section class="data-area">
+                <div class="card">
+                    <h3>Process Queue</h3>
+                    <div class="table-container">
+                        <table id="processTable">
+                            <thead>
+                                <tr>
+                                    <th>Process</th>
+                                    <th>Arrival Time</th>
+                                    <th>Burst Time</th>
+                                    <th>Priority</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Processes will be added here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="visualization-area hidden" id="outputSection">
+                <div class="card">
+                    <h3>Gantt Chart</h3>
+                    <div id="ganttChart" class="gantt-container"></div>
+                    <div class="time-scale" id="timeScale"></div>
+                </div>
+
+                <div class="card">
+                    <h3>Results</h3>
+                    <div class="table-container">
+                        <table id="resultsTable">
+                            <thead>
+                                <tr>
+                                    <th>Process</th>
+                                    <th>Arrival Time</th>
+                                    <th>Burst Time</th>
+                                    <th>Completion Time</th>
+                                    <th>Turnaround Time</th>
+                                    <th>Waiting Time</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <div class="metrics-grid" id="metrics">
+                        <!-- Metrics will go here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
